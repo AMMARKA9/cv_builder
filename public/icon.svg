@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#04261f"/>
+  <rect x="38" y="38" width="436" height="436" rx="68" fill="none" stroke="#9c855c" stroke-width="10"/>
+  <!-- CV Paper Sheet with folded corner -->
+  <path d="M166 78 H366 A22 22 0 0 1 388 100 V412 A22 22 0 0 1 366 434 H146 A22 22 0 0 1 124 412 V120 Z" fill="#f9f7f2"/>
+  <path d="M124 120 H166 V78 Z" fill="#9c855c"/>
+  <rect x="142" y="96" width="228" height="320" rx="8" fill="none" stroke="#9c855c" stroke-width="4.5"/>
+  <!-- Bold CV Monogram -->
+  <text x="256" y="186" text-anchor="middle" font-family="Cairo, Segoe UI, Arial, sans-serif" font-weight="800" font-size="76" letter-spacing="4" fill="#04261f">CV</text>
+  <!-- Gold Double Line -->
+  <line x1="164" y1="208" x2="348" y2="208" stroke="#9c855c" stroke-width="6"/>
+  <line x1="164" y1="220" x2="348" y2="220" stroke="#9c855c" stroke-width="2.5"/>
+  <!-- Profile Card Silhouette -->
+  <rect x="284" y="242" width="64" height="68" rx="8" fill="#9c855c"/>
+  <circle cx="316" cy="264" r="13" fill="#f9f7f2"/>
+  <path d="M294 302 C294 286 338 286 338 302 Z" fill="#f9f7f2"/>
+  <!-- Resume Lines -->
+  <rect x="164" y="246" width="104" height="15" rx="4" fill="#04261f"/>
+  <rect x="164" y="274" width="104" height="11" rx="4" fill="#3d4f4b" opacity="0.75"/>
+  <rect x="190" y="296" width="78" height="11" rx="4" fill="#3d4f4b" opacity="0.65"/>
+  <rect x="164" y="336" width="184" height="14" rx="4" fill="#04261f"/>
+  <rect x="164" y="364" width="154" height="12" rx="4" fill="#3d4f4b" opacity="0.7"/>
+</svg>

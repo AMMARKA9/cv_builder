@@ -1,0 +1,8 @@
+{
+  "name": "مصمم السيرة الذاتية",
+  "description": "تطبيق تصميم وتصدير السيرة الذاتية الاحترافية بصيغة PDF و PNG، مهيأ للعمل على أندرويد وتثبيته كتطبيق مستقل.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
