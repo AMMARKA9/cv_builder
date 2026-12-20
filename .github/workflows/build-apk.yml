@@ -105,7 +105,7 @@ jobs:
 
       - name: Build APKs (release + debug)
         working-directory: android-build
-        run: gradle assembleRelease assembleDebug --stacktrace
+        run: gradle assembleRelease assembleDebug --console=plain
 
       - name: Verify APKs (fails the build if invalid)
         run: |
