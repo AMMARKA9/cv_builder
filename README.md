@@ -28,3 +28,11 @@ npm run build
 npm test
 npm run lint
 ```
+
+## بناء ملف APK للأندرويد
+1. من **Settings ← Actions ← General ← Workflow permissions** اختر **Read and write permissions** ثم Save.
+2. يعمل الـ workflow `build-apk.yml` تلقائياً مع كل رفع، أو من **Actions ← Build Android APK ← Run workflow**.
+3. بعد النجاح: **Releases** (العمود الأيمن في الصفحة الرئيسية) ثم نزّل `RoyalCV.apk` (نسخة Release موقّعة) مباشرة من الهاتف وثبّته. وإن لم تُثبَّت فجرّب `RoyalCV-debug.apk` من الصفحة نفسها.
+4. إن كانت نسخة قديمة مثبتة فاحذفها قبل التثبيت.
+
+> ملاحظة: المجلد المخفي `.github` لا يُرفع بالسحب والإفلات؛ أنشئ الملفين يدوياً: **Add file ← Create new file** باسم `.github/workflows/deploy.yml` ثم `.github/workflows/build-apk.yml`.

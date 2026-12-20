@@ -1155,6 +1155,22 @@ jobs:
       content: generateCVIconPng({ size: 144, round: true }),
     },
     {
+      path: 'app/src/main/res/mipmap-mdpi/ic_launcher.png',
+      content: generateCVIconPng({ size: 48 }),
+    },
+    {
+      path: 'app/src/main/res/mipmap-mdpi/ic_launcher_round.png',
+      content: generateCVIconPng({ size: 48, round: true }),
+    },
+    {
+      path: 'app/src/main/res/mipmap-hdpi/ic_launcher.png',
+      content: generateCVIconPng({ size: 72 }),
+    },
+    {
+      path: 'app/src/main/res/mipmap-hdpi/ic_launcher_round.png',
+      content: generateCVIconPng({ size: 72, round: true }),
+    },
+    {
       path: 'app/src/main/res/mipmap-xhdpi/ic_launcher.png',
       content: generateCVIconPng({ size: 96 }),
     },
