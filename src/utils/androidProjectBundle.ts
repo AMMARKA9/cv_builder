@@ -235,12 +235,39 @@ export function buildStandaloneAndroidAssetHtml(): string {
       .editor-panel { width: 100%; padding: 14px; }
       .preview-stage { width: 100%; }
     }
+    /* ===== Bottom tabs layout (Data / Settings / Preview) ===== */
+    body { display: block; padding: 10px 10px 84px 10px; overflow-x: hidden; }
+    .editor-panel { max-width: 760px; margin: 0 auto 14px; width: 100%; }
+    .preview-stage { max-width: 100%; margin: 0 auto; }
+    body[data-tab="data"] [data-pane]:not([data-pane~="data"]),
+    body[data-tab="settings"] [data-pane]:not([data-pane~="settings"]),
+    body[data-tab="preview"] [data-pane]:not([data-pane~="preview"]) { display: none !important; }
+    .bottom-tabs {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+      display: flex; background: #ffffff;
+      border-top: 2px solid var(--accent-gold);
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .tab-btn {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 60px; border: none; background: transparent; color: #6b7a76;
+      font-family: inherit; font-size: 12px; font-weight: 700; position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .tab-btn.active { color: var(--primary-green); background: #f3efe6; }
+    .tab-btn.active svg { fill: var(--accent-gold); }
+    .tab-btn.active::before {
+      content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px;
+      background: var(--accent-gold); border-radius: 0 0 4px 4px;
+    }
   </style>
 </head>
-<body>
+<body data-tab="data">
   <div class="editor-panel">
-    <h2>إعدادات وتعديل السيرة الذاتية</h2>
-    <div class="section-box">
+    <h2 data-pane="data settings">إعدادات وتعديل السيرة الذاتية</h2>
+    <div class="section-box" data-pane="preview">
       <h3>تكبير وتصغير المعاينة</h3>
       <div class="zoom-bar">
         <button type="button" class="zoom-btn" onclick="stepPreviewZoom(-0.08)">تصغير (-)</button>
@@ -249,7 +276,7 @@ export function buildStandaloneAndroidAssetHtml(): string {
       </div>
       <input type="range" id="previewZoomSlider" min="0.35" max="1.2" step="0.02" value="1" oninput="setPreviewZoom(this.value)">
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="settings">
       <h3>التصميم وحجم الخط</h3>
       <label style="margin-bottom:6px;">هيكل وقالب السيرة الذاتية</label>
       <div class="theme-grid" id="layoutButtonsGrid"></div>
@@ -320,13 +347,13 @@ export function buildStandaloneAndroidAssetHtml(): string {
         <button type="button" class="color-btn" id="btnLineGold" onclick="setUnderlineColor(null, 'gold')">ذهبي مطفي</button>
       </div>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="settings">
       <h3>ترتيب الأقسام في العمود الأيمن</h3>
       <div id="rightOrderList"></div>
       <h3 style="margin-top:10px;">ترتيب الأقسام في العمود الأيسر</h3>
       <div id="leftOrderList"></div>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>الاسم ونبذة عني</h3>
       <label>الاسم الكامل</label>
       <input type="text" id="fullName" placeholder="أحمد خالد المحمد" oninput="updateCV()">
@@ -337,7 +364,7 @@ export function buildStandaloneAndroidAssetHtml(): string {
       <div class="help-tip-box" id="tip-about">لخّص مسيرتك في 2–3 أسطر: التخصص + سنوات الخبرة + أبرز مجال تتقنه + القيمة التي تضيفها للفريق.</div>
       <textarea id="about" rows="3" placeholder="اكتب نبذة مختصرة عن خبراتك ومهاراتك..." oninput="updateCV()"></textarea>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>الصورة الشخصية (اختياري)</h3>
       <input type="file" id="photoUploadInput" accept="image/*" style="display:none" onchange="handleAndroidPhotoFile(this)">
       <input type="file" id="photoCameraInput" accept="image/*" capture="user" style="display:none" onchange="handleAndroidPhotoFile(this)">
@@ -358,7 +385,7 @@ export function buildStandaloneAndroidAssetHtml(): string {
         <input type="range" id="photoSizeSlider" min="72" max="152" step="2" value="104" oninput="setPhotoSize(this.value)">
       </div>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>معلومات التواصل والموقع</h3>
       <label>رقم الهاتف</label>
       <input type="text" id="phone" placeholder="+963 900 000 000" oninput="updateCV()">
@@ -369,33 +396,33 @@ export function buildStandaloneAndroidAssetHtml(): string {
       <label>الموقع / المدينة</label>
       <input type="text" id="location" placeholder="دمشق، سوريا" oninput="updateCV()">
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>التعليم</h3>
       <div id="eduList"></div>
       <button type="button" class="btn btn-add" onclick="addItem('edu')">+ إضافة مؤهل علمي</button>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>الخبرات العملية</h3>
       <div id="expList"></div>
       <button type="button" class="btn btn-add" onclick="addItem('exp')">+ إضافة خبرة عملية</button>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>الدورات التدريبية</h3>
       <div id="courseList"></div>
       <button type="button" class="btn btn-add" onclick="addItem('course')">+ إضافة دورة تدريبية</button>
     </div>
-    <div class="section-box">
+    <div class="section-box" data-pane="data">
       <h3>المهارات</h3>
       <div id="skillsListEditor"></div>
       <button type="button" class="btn btn-add" onclick="addSkill()">+ إضافة مهارة</button>
     </div>
-    <div class="export-group">
+    <div class="export-group" data-pane="preview">
       <button type="button" class="btn btn-pdf" id="btnPdf" onclick="downloadPDF()">حفظ كـ PDF</button>
       <button type="button" class="btn btn-img" id="btnImg" onclick="downloadImage()">حفظ كصورة PNG</button>
     </div>
-    <button type="button" class="btn btn-reset" onclick="resetAll()">مسح البيانات</button>
+    <button type="button" class="btn btn-reset" data-pane="settings" onclick="resetAll()">مسح البيانات</button>
   </div>
-  <div class="preview-stage" id="previewStage">
+  <div class="preview-stage" id="previewStage" data-pane="preview">
     <div class="preview-panel" id="cvPaper">
       <div class="inner-frame" id="innerFrame">
         <div class="cv-header-row">
@@ -454,6 +481,20 @@ export function buildStandaloneAndroidAssetHtml(): string {
       </div>
     </div>
   </div>
+  <nav class="bottom-tabs" id="bottomTabs" role="tablist" aria-label="التنقل">
+    <button type="button" class="tab-btn active" data-tab="data" role="tab" onclick="switchTab('data')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>
+      <span>البيانات</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="settings" role="tab" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+      <span>الإعدادات</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="preview" role="tab" onclick="switchTab('preview')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+      <span>المعاينة</span>
+    </button>
+  </nav>
   <script>
     const cssVarMap = { name: '--fs-name', headings: '--fs-headings', about: '--fs-about', contact: '--fs-contact', edu: '--fs-edu', exp: '--fs-exp', course: '--fs-course', skills: '--fs-skills' };
     const secNamesAr = { contact: 'معلومات التواصل', edu: 'التعليم', skills: 'المهارات', about: 'نبذة عني', exp: 'الخبرات العملية', course: 'الدورات التدريبية' };
@@ -866,6 +907,25 @@ export function buildStandaloneAndroidAssetHtml(): string {
         }
       } finally { btn.disabled = false; btn.textContent = 'حفظ كـ PDF'; }
     }
+    var previewFitted = false;
+    function fitPreviewZoom() {
+      var w = window.innerWidth - 20;
+      return Math.max(0.38, Math.min(1, Number((w / 794).toFixed(2))));
+    }
+    function switchTab(tab) {
+      if (tab !== 'data' && tab !== 'settings' && tab !== 'preview') tab = 'data';
+      document.body.setAttribute('data-tab', tab);
+      var btns = document.querySelectorAll('#bottomTabs .tab-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+      try { sessionStorage.setItem('royal_cv_tab', tab); } catch (e) {}
+      window.scrollTo(0, 0);
+      if (tab === 'preview') {
+        requestAnimationFrame(function () {
+          if (!previewFitted) { previewFitted = true; setPreviewZoom(fitPreviewZoom()); }
+          else setPreviewZoom(state.previewZoom || 1);
+        });
+      }
+    }
     function resetAll() { localStorage.removeItem('royal_cv_v7'); location.reload(); }
     window.onload = () => {
       const saved = localStorage.getItem('royal_cv_v7');
@@ -896,6 +956,8 @@ export function buildStandaloneAndroidAssetHtml(): string {
       document.getElementById('shadowOpacitySlider').value = state.headingShadowOpacity ?? 0.45;
       updateHeadingShadow();
       renderSectionOrderControls(); applyFontFamilyUI(); applyLayoutTemplateUI(); renderEditors(); renderSkillsEditor(); updateCV(); applyPhotoUI(); applyAllFontSizes(); selectSection('name'); setPreviewZoom(state.previewZoom || getAutoMobileZoom());
+      var startTab = 'data'; try { startTab = sessionStorage.getItem('royal_cv_tab') || 'data'; } catch (e) {}
+      switchTab(startTab);
     };
   </script>
 </body>
